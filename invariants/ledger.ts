@@ -84,3 +84,8 @@ export function transfer(_from: Account, _to: string, _amount: bigint): never {
 export function netLifetime(acct: Account): bigint {
   return acct.lifetimeEarned - acct.lifetimeSpent;
 }
+
+/** True when balance matches netLifetime (no external writes). */
+export function isBalanced(acct: Account): boolean {
+  return acct.balance === netLifetime(acct);
+}
