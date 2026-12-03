@@ -79,3 +79,8 @@ export function spend(acct: Account, amount: bigint, spender: string): Account {
 export function transfer(_from: Account, _to: string, _amount: bigint): never {
   throw new Error("peer transfer disabled");
 }
+
+/** lifetimeEarned − lifetimeSpent. Should equal balance when no external writes. */
+export function netLifetime(acct: Account): bigint {
+  return acct.lifetimeEarned - acct.lifetimeSpent;
+}
