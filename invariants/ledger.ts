@@ -89,3 +89,8 @@ export function netLifetime(acct: Account): bigint {
 export function isBalanced(acct: Account): boolean {
   return acct.balance === netLifetime(acct);
 }
+
+/** True when the account holds zero balance. */
+export function isZeroBalance(acct: Account): boolean {
+  return acct.balance === 0n;
+}
