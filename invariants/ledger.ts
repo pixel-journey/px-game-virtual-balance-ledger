@@ -94,3 +94,8 @@ export function isBalanced(acct: Account): boolean {
 export function isZeroBalance(acct: Account): boolean {
   return acct.balance === 0n;
 }
+
+/** True when netLifetime is strictly positive. */
+export function isInTheBlack(acct: Account): boolean {
+  return netLifetime(acct) > 0n;
+}
