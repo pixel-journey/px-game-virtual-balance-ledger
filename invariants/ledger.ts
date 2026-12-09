@@ -99,3 +99,8 @@ export function isZeroBalance(acct: Account): boolean {
 export function isInTheBlack(acct: Account): boolean {
   return netLifetime(acct) > 0n;
 }
+
+/** True when lifetime earned is still zero. Peer transfer stays refused. */
+export function isNeverEarned(acct: Account): boolean {
+  return acct.lifetimeEarned === 0n;
+}
