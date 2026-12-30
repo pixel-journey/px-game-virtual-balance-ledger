@@ -10,6 +10,8 @@ Educational earn/spend points ledger. Transfer always throws. Lifetime earned an
 | [SECURITY.md](SECURITY.md) | String minter gap |
 | [SOURCES.md](SOURCES.md) | Contrast with eosio.token |
 
+An earn at time `10` followed by an earn at time `9` leaves `lastEarnTs` at `9`. Spending the balance back to `0` does not make the account never-earned. [CLOCK-CAN-GO-BACK.md](CLOCK-CAN-GO-BACK.md).
+
 ```bash
 npm test
 ```
