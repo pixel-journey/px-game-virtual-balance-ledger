@@ -15,3 +15,17 @@ npm test
 ```
 
 MIT — Pixel Journey
+
+
+## C++ Smart Contract (`contracts/src/px_virtual_ledger.cpp`)
+
+This repository now includes a compiling Antelope / WAX C++17 contract (`px_virtual_ledger`) built deterministically in CI via `waxteam/cdt:v5.0.3wax02-v4.1.0`.
+
+- **Status**: Educational example — not deployed on WAX mainnet and not audited.
+- **Not a token / no monetary value**: This soulbound ledger tracks non-transferable in-game points only. It intentionally omits any `transfer` action, does not implement `eosio.token`, and implies **zero monetary value**.
+- **Invariants**: `balance == lifetime_earned - lifetime_spent` holds at every state transition; `open` lets the player pay their own RAM, and `close` reclaims RAM at zero balance.
+
+### Read More
+
+- [WAX Developer Docs — Smart Contracts](https://docs.wax.io/build/dapp-development/smart-contract-quickstart/)
+- [Antelope Multi-Index Tables](https://docs.antelope.io/)
